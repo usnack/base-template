@@ -16,5 +16,5 @@ Use it as the entry point to project knowledge and read additional documents as 
 - Prefer documented project conventions and existing patterns over introducing new ones.
 - Do not assume undocumented project-specific conventions. Inspect the project when necessary.
 - Do not modify project knowledge based solely on observations or assumptions.
-- Keep `AGENTS.md` limited to Codex-specific instructions and project knowledge routing.
+- Keep `AGENTS.md` limited to project knowledge routing.
 
