@@ -1,6 +1,6 @@
 ---
 name: init-module
-description: 모듈(하위 디렉토리)을 프로젝트 지식 구조(CLAUDE.md/AGENTS.md + agent/docs, agent/skills)로 초기화합니다. 새 모듈을 만들거나, 모듈 루트에 이미 있는 CLAUDE.md/AGENTS.md의 지식을 agent/docs로 이관할 때 사용합니다.
+description: 모듈(하위 디렉토리)을 프로젝트 지식 구조(CLAUDE.md/AGENTS.md + docs, agent/skills)로 초기화합니다. 새 모듈을 만들거나, 모듈 루트에 이미 있는 CLAUDE.md/AGENTS.md의 지식을 docs로 이관할 때 사용합니다.
 ---
 
 # init-module
@@ -36,12 +36,12 @@ description: 모듈(하위 디렉토리)을 프로젝트 지식 구조(CLAUDE.md
   src/
 ```
 
-Agent 락인을 지양하기 위해 실제 프로젝트 지식은 `agent/docs/` 아래에 두고, `CLAUDE.md`/`AGENTS.md`는 그 문서로 라우팅하는 역할만 합니다. 모듈의 실제 작업 파일(소스 코드, 문서/콘텐츠, 설정 등)은 `src/`에 둡니다. 샘플은 [assets/module-template](./assets/module-template/)에 있습니다.
+Agent 락인을 지양하기 위해 실제 프로젝트 지식은 `docs/` 아래에 두고, `CLAUDE.md`/`AGENTS.md`는 그 문서로 라우팅하는 역할만 합니다. 모듈의 실제 작업 파일(소스 코드, 문서/콘텐츠, 설정 등)은 `src/`에 둡니다. 샘플은 [assets/module-template](./assets/module-template/)에 있습니다.
 
 ## 지식 문서 구조
 
-- `agent/docs/README.md`는 라우팅 전용 인덱스 문서입니다. 지식 본문을 직접 담지 않고, 템플릿 구조(문서 사용 원칙 + 문서 목록)를 유지합니다.
-- 실제 지식은 `agent/docs/` 아래 별도 문서로 작성합니다. 최초에는 `overview.md` 하나로 시작하고, 주제가 커지면 `architecture.md`, `conventions.md` 등으로 분리합니다.
+- `docs/README.md`는 라우팅 전용 인덱스 문서입니다. 지식 본문을 직접 담지 않고, 템플릿 구조(문서 사용 원칙 + 문서 목록)를 유지합니다.
+- 실제 지식은 `docs/` 아래 별도 문서로 작성합니다. 최초에는 `overview.md` 하나로 시작하고, 주제가 커지면 `architecture.md`, `conventions.md` 등으로 분리합니다.
 - 지식 문서를 추가/변경하면 `README.md`의 문서 목록에 반드시 등록합니다. 각 항목은 문서 설명이 아니라 "어떤 상황에서 이 문서를 참고해야 하는지"가 드러나도록 작성합니다.
 
 ## src/ 분석 기준
@@ -84,7 +84,7 @@ Agent 락인을 지양하기 위해 실제 프로젝트 지식은 `agent/docs/` 
 |------|---------|
 | `CLAUDE.md` | 템플릿 샘플로 생성 |
 | `AGENTS.md` | 템플릿 샘플로 생성 |
-| `agent/docs/README.md` | 템플릿 샘플로 생성 |
+| `docs/README.md` | 템플릿 샘플로 생성 |
 | `agent/skills/` | 빈 디렉토리로 생성 |
 | `src/` | 빈 디렉토리로 생성 |
 
@@ -94,11 +94,11 @@ Agent 락인을 지양하기 위해 실제 프로젝트 지식은 `agent/docs/` 
 
 ### 지식 문서 갱신 필요 여부 (git 기준)
 
-`agent/docs/`의 지식 문서는 `src/`를 분석한 결과물이므로, `src/`가 변경되면 낡을 수 있습니다. git 이력으로 판단합니다(명령은 모듈 루트 기준 경로 사용).
+`docs/`의 지식 문서는 `src/`를 분석한 결과물이므로, `src/`가 변경되면 낡을 수 있습니다. git 이력으로 판단합니다(명령은 모듈 루트 기준 경로 사용).
 
 ```bash
-# agent/docs를 마지막으로 커밋한 시점
-DOCS_LAST=$(git log -1 --format=%H -- {모듈 루트}/agent/docs)
+# docs를 마지막으로 커밋한 시점
+DOCS_LAST=$(git log -1 --format=%H -- {모듈 루트}/docs)
 
 # 그 이후 src/에 커밋된 변경
 git log --oneline "$DOCS_LAST"..HEAD -- {모듈 루트}/src
@@ -110,16 +110,16 @@ git status --porcelain -- {모듈 루트}/src
 - `DOCS_LAST`가 비어 있으면(지식 문서가 커밋된 적 없음): `src/`에 파일이 있으면 지식 문서를 작성/갱신합니다.
 - 위 두 명령 중 하나라도 출력이 있으면: 갱신이 필요합니다.
 - 둘 다 비어 있으면: 지식 문서는 최신 상태입니다.
-- git으로 판단하기 어려운 경우(예: `agent/docs`에 커밋되지 않은 수정이 있는 경우): `src/` 내용과 지식 문서를 직접 대조해 판단합니다.
+- git으로 판단하기 어려운 경우(예: `docs`에 커밋되지 않은 수정이 있는 경우): `src/` 내용과 지식 문서를 직접 대조해 판단합니다.
 
 ## 절차
 
 1. 구조 보충: 위 구조 점검 기준에 따라 템플릿의 각 요소 중 없는 것을 생성합니다.
 2. 지식 문서 작성/갱신: 갱신 필요 여부 판단 결과에 따라 수행합니다.
-   - 최초 작성: `src/`를 위 분석 기준대로 분석해 `agent/docs/overview.md`(필요 시 추가 문서)를 작성하고, `README.md` 문서 목록에 등록합니다.
+   - 최초 작성: `src/`를 위 분석 기준대로 분석해 `docs/overview.md`(필요 시 추가 문서)를 작성하고, `README.md` 문서 목록에 등록합니다.
    - 갱신: 동일한 분석을 다시 수행해 기존 지식 문서 중 낡은 부분은 갱신하고, 여전히 유효한 부분은 유지합니다. 문서를 추가/삭제했다면 `README.md` 문서 목록도 함께 갱신합니다.
 3. 이관 대상 구분: `CLAUDE.md` 또는 `AGENTS.md`에 템플릿 라우팅 문구 이외의 내용이 남아 있다면, 프로젝트 지식과 에이전트 specific한 내용(해당 에이전트에서만 의미가 있는 설정/훅/지시문 등)을 구분합니다.
-   - 프로젝트 지식에 해당하는 내용: `agent/docs/`의 적절한 지식 문서로 이관합니다(기존 내용 유지 + 추가). 맞는 문서가 없으면 새 문서를 만들고 `README.md` 문서 목록에 등록합니다.
+   - 프로젝트 지식에 해당하는 내용: `docs/`의 적절한 지식 문서로 이관합니다(기존 내용 유지 + 추가). 맞는 문서가 없으면 새 문서를 만들고 `README.md` 문서 목록에 등록합니다.
    - 에이전트 specific한 내용: 이관하지 않고 원래 파일에 남겨둡니다.
 4. `CLAUDE.md`/`AGENTS.md` 정리: [assets/module-template](./assets/module-template/)의 샘플을 기준으로 정리합니다. 3번에서 이관한 프로젝트 지식은 제거하되, 남겨두기로 한 에이전트 specific한 내용은 유지합니다. 라우팅 문구 이외에 남길 내용이 없다면 샘플로 그대로 생성(또는 대체)합니다.
 5. 완료 보고: 아래 형식으로 수행 결과를 사용자에게 보고합니다.
